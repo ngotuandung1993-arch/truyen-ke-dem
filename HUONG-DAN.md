@@ -1,0 +1,51 @@
+# Truyện kể đêm: hướng dẫn ngắn
+
+## Mở ứng dụng
+
+**Máy tính Windows.** Bấm đúp `Mo-truyen.cmd`. Ứng dụng mở trong cửa sổ riêng của Microsoft Edge. Giữ tất cả các tệp trong cùng một thư mục.
+
+**iPhone, iPad.** Cài một lần:
+
+1. Mở đường dẫn ứng dụng bằng **Safari**, đợi trang chủ hiện dòng "Đã tải xong, mất mạng vẫn mở được".
+2. Bấm nút **Chia sẻ**, chọn **Thêm vào MH chính**, bấm **Thêm**.
+3. Mở bằng biểu tượng ông trăng trên màn hình chính, khi còn mạng, một lần cho chắc. Sau đó không cần mạng nữa.
+
+Truyện tự thêm trong Safari không tự chuyển sang ứng dụng đã cài, nên hãy cài trước rồi mới thêm truyện.
+
+## Kể chuyện
+
+1. Bấm **Kể chuyện tối nay** để ứng dụng tự chọn một truyện và đọc luôn, hoặc vào **Thư viện** tự chọn.
+2. Chọn **Hẹn giờ tắt**, **Nhạc nền** và **Nghe liền** mấy truyện ở thanh dưới màn hình. Lần sau ứng dụng nhớ lựa chọn này.
+3. Bấm vào một câu bất kỳ để đọc từ câu đó. Nút mũi tên vòng là đọc lại từ đầu, nút ngoài cùng bên phải là đổi truyện khác.
+4. Nghe dở thì lần sau trang chủ có nút **Nghe tiếp**.
+
+## Kho truyện
+
+Có 67 truyện cổ tích Việt Nam, chia bốn nhóm: Cổ tích (21), Truyền thuyết (16), Sự tích (21), Loài vật (9). Mỗi truyện dài khoảng 4 đến 8 phút. Truyện được kể lại bằng lời mới theo cốt truyện dân gian, đoạn nào dữ quá thì kể nhẹ đi cho dễ ngủ.
+
+136 truyện sáng tác trước đây đã được ẩn. Muốn hiện lại: vào **Cài đặt**, mục **Kho truyện**, chọn "Thêm cả truyện sáng tác". Truyện nhà mình tự thêm thì lúc nào cũng hiện.
+
+## Xem tranh hay chỉ nghe
+
+Ngay dưới tranh ở trang truyện (và trong **Cài đặt**) có hai lựa chọn:
+
+- **Xem tranh:** nhân vật cử động và cảnh đổi theo câu đang đọc. Màn hình luôn sáng.
+- **Chỉ nghe:** sau 20 giây màn hình tối hẳn cho con dễ ngủ. Chạm một cái để sáng lại.
+
+Ứng dụng tự dựng tranh từ chữ trong truyện, nên truyện nhà mình tự thêm cũng có tranh động. Đôi khi máy hiểu chưa đúng ý một câu.
+
+## Tên của con
+
+Vào **Cài đặt**, gõ tên các con, cách nhau bằng dấu phẩy. Ứng dụng dùng tên khi chào các con. Ở truyện nhà mình tự thêm và 22 truyện sáng tác, nhân vật chính mang tên con. Nhà có nhiều bé thì chọn bé nào làm nhân vật chính ngay ở trang truyện.
+
+Khi tự thêm truyện (Thư viện, nút **Thêm truyện**), bấm **Chèn tên con** ở chỗ muốn có tên.
+
+## Giọng đọc
+
+- **Windows:** hai giọng Hoài My (nữ) và Nam Minh (nam) của Edge. Cả hai cần Internet. Nội dung truyện và tên các con được gửi tới dịch vụ giọng đọc của Microsoft để tạo tiếng.
+- **iPhone, iPad:** dùng giọng tiếng Việt có trên máy. Nếu chưa có, hoặc muốn giọng hay hơn, vào Cài đặt của máy, phần Trợ năng, mục nội dung được đọc, rồi tải giọng Tiếng Việt.
+- Trên iPhone, iPad đừng khóa màn hình khi đang nghe, vì máy sẽ ngắt giọng đọc. Mở lại thì ứng dụng đọc tiếp.
+
+## Dữ liệu
+
+Truyện tự thêm, yêu thích, vị trí nghe và cài đặt lưu riêng trên từng máy, không tự đồng bộ giữa máy tính và iPhone. Xóa dữ liệu trình duyệt sẽ mất các mục này, nên truyện tự viết dài thì giữ thêm một bản ở nơi khác.

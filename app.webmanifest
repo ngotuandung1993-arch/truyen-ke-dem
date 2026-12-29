@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Truyện kể đêm",
+  "short_name": "Truyện kể đêm",
+  "description": "67 truyện cổ tích Việt Nam kể trước giờ ngủ, có tranh động và giọng đọc.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1b2050",
+  "theme_color": "#1b2050",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
