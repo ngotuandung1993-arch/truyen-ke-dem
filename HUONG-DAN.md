@@ -6,7 +6,7 @@
 
 **iPhone, iPad.** Cài một lần:
 
-1. Mở đường dẫn ứng dụng bằng **Safari**, đợi trang chủ hiện dòng "Đã tải xong, mất mạng vẫn mở được".
+1. Mở https://ngotuandung1993-arch.github.io/truyen-ke-dem/ bằng **Safari**, đợi trang chủ hiện dòng "Đã tải xong, mất mạng vẫn mở được".
 2. Bấm nút **Chia sẻ**, chọn **Thêm vào MH chính**, bấm **Thêm**.
 3. Mở bằng biểu tượng ông trăng trên màn hình chính, khi còn mạng, một lần cho chắc. Sau đó không cần mạng nữa.
 
