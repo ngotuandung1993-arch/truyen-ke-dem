@@ -1,7 +1,7 @@
 // Giữ cả ứng dụng trên máy để mở được khi mất mạng.
 // Mỗi lần sửa ứng dụng thì đổi số BAN, máy của các con sẽ tự lấy bản mới.
 "use strict";
-const BAN = "tkd-1";
+const BAN = "tkd-2";
 const TEP = ["./", "app.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png",
   ..."kho-truyen truyen-ngan truyen-vua truyen-dai them-co-tich them-dong-vat them-gia-dinh them-kham-pha them-long-tot them-tu-lap ct-truyen-thuyet ct-than-ky ct-su-tich ct-them-1 ct-them-2 ct-them-3 bia hinh-them hinh-co-tich tranh-dong ung-dung cai-dat-may".split(" ").map(x => x + ".js")];
 const CHU = "https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Nunito:wght@400;600;700&display=swap";

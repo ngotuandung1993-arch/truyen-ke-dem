@@ -10,7 +10,8 @@
   o.hidden = !apple || daCai || an;
   document.getElementById("caiDong").onclick = () => { o.hidden = true; try { localStorage.setItem("tkd.caiDong", "1"); } catch {} };
   tinh.textContent = "Đang tải truyện về máy…";
-  navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready)
+  // Mất mạng thì đăng ký lại có thể báo lỗi, nhưng truyện đã nằm sẵn trên máy
+  navigator.serviceWorker.register("sw.js").catch(e => { if (!navigator.serviceWorker.controller) throw e; }).then(() => navigator.serviceWorker.ready)
     .then(() => { tinh.textContent = "Đã tải xong, mất mạng vẫn mở được."; })
     .catch(() => { tinh.textContent = "Chưa tải được truyện về máy. Hãy mở lại khi có mạng."; });
   if (daCai) navigator.storage?.persist?.().catch(() => {});
