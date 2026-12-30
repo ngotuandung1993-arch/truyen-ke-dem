@@ -169,17 +169,27 @@ function noi(cau, xong, hong) {
     return;
   }
   if (!TTS || (!v && TTS.getVoices().length)) return hong(KHONG_GIONG);
-  const u = loiNoi = new SpeechSynthesisUtterance(cau), dung = f => () => { if (u !== loiNoi) return; clearTimeout(canhBao); f(); };
-  if (v) u.voice = v; u.lang = v ? v.lang : "vi-VN"; u.rate = cd.toc; u.volume = cd.am;
   const coMang = !v || !v.localService, hongMang = coMang ? "Giọng này cần Internet. Hãy kiểm tra mạng rồi bấm phát lại." : "Giọng đọc bị dừng. Hãy bấm phát lại.";
-  const hen = ms => { clearTimeout(canhBao); canhBao = setTimeout(() => { if (u === loiNoi) { loiNoi = null; TTS.cancel(); hong(hongMang); } }, ms); };
-  hen(12000);
-  u.onstart = () => { if (u === loiNoi) hen(20000 + cau.length * 250); };
-  u.onend = dung(xong);
-  u.onerror = e => { if (e.error !== "canceled" && e.error !== "interrupted") dung(() => hong(e.error === "not-allowed" ? "Hãy bấm nút phát một lần nữa." : hongMang))(); };
-  TTS.speak(u);
+  // Câu không cất tiếng hoặc bị ngắt ngang thì tự đọc lại, tới lần thứ ba mới báo lỗi
+  const doc = lan => {
+    const u = loiNoi = new SpeechSynthesisUtterance(cau), con = () => u === loiNoi;
+    const lai = m => { if (!con()) return; if (lan >= 3) { imLang(); return hong(m); } huyGiong(); loiNoi = u; hNoi = setTimeout(() => { if (con()) doc(lan + 1); }, 250); };
+    const hen = ms => { clearTimeout(canhBao); canhBao = setTimeout(() => lai(hongMang), ms); };
+    if (v) u.voice = v; u.lang = v ? v.lang : "vi-VN"; u.rate = cd.toc; u.volume = cd.am;
+    u.onstart = () => { if (con()) hen(20000 + cau.length * 250); };
+    u.onend = () => { if (con()) { clearTimeout(canhBao); xong(); } };
+    u.onerror = e => { if (!con()) return; clearTimeout(canhBao); if (e.error === "not-allowed") { loiNoi = null; hong("Hãy bấm nút phát một lần nữa."); } else lai(hongMang); };
+    hen(coMang ? 12000 : 4000);
+    if (TTS.paused) TTS.resume();
+    TTS.speak(u);
+  };
+  // iPhone nuốt mất câu nói ngay sau khi hủy câu trước, nên phải chờ một nhịp
+  const cho = 150 - (performance.now() - lucHuy), moc = loiNoi = {};
+  if (cho > 0) hNoi = setTimeout(() => { if (moc === loiNoi) doc(1); }, cho); else doc(1);
 }
-function imLang() { clearTimeout(canhBao); loiNoi = null; TTS?.cancel(); try { cTTS?.stop(); } catch {} }
+let hNoi, lucHuy = -1e9;
+function huyGiong() { clearTimeout(canhBao); clearTimeout(hNoi); loiNoi = null; if (TTS && (TTS.speaking || TTS.pending)) { TTS.cancel(); lucHuy = performance.now(); } }
+function imLang() { huyGiong(); try { cTTS?.stop(); } catch {} }
 
 /* ---------- Trang đọc ---------- */
 const S = { t: null, dong: [], i: 0, chay: false, luot: 0, da: [], hang: [], theoHang: false, con: 0, han: 0, dungSau: false };

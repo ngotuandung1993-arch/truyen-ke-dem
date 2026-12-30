@@ -10,6 +10,10 @@
 2. Bấm nút **Chia sẻ**, chọn **Thêm vào MH chính**, bấm **Thêm**.
 3. Mở bằng biểu tượng ông trăng trên màn hình chính, khi còn mạng, một lần cho chắc. Sau đó không cần mạng nữa.
 
+Nếu bấm link trong Zalo, hãy bấm nút ba chấm ở góc trên rồi chọn **Mở bằng Safari**. Mở ngay trong Zalo có thể không có tiếng.
+
+Khi có bản mới, ứng dụng tự cập nhật lúc mở có mạng, không cần cài lại.
+
 Truyện tự thêm trong Safari không tự chuyển sang ứng dụng đã cài, nên hãy cài trước rồi mới thêm truyện.
 
 ## Kể chuyện

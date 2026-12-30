@@ -184,6 +184,7 @@ textarea{min-height:210px;resize:vertical;line-height:1.6}
 #toi{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity 2.5s;z-index:20;display:grid;place-items:center;color:#6d5730}
 #toi.bat{opacity:.97;pointer-events:auto}
 
+.matmang{position:fixed;inset:0;z-index:30;background:var(--nen);display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;text-align:center;font-size:20px}
 #caiMay{background:var(--nen2);border-radius:22px;padding:18px 20px;margin-top:22px;display:grid;gap:10px}
 #caiMay ol{margin:0;padding-left:22px;display:grid;gap:6px}#caiMay .cuoi{display:flex;gap:10px;flex-wrap:wrap}
 #caiMay .ic{display:inline-block;vertical-align:-5px;color:var(--vang)}
@@ -225,8 +226,8 @@ textarea{min-height:210px;resize:vertical;line-height:1.6}
     <button class="chinh" id="toiNay"><svg class="ic" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/></svg>Kể chuyện tối nay</button>
   </div></div>
   <div class="khung">
-    <section id="caiMay" hidden><h2>Cài lên màn hình chính</h2>
-      <ol><li>Bấm nút Chia sẻ <svg class="ic" viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg> của Safari.</li><li>Chọn “Thêm vào MH chính”, rồi bấm “Thêm”.</li><li>Từ nay mở bằng biểu tượng ông trăng.</li></ol>
+    <section id="caiMay" hidden><h2 id="caiTieu">Cài lên màn hình chính</h2>
+      <ol id="caiBuoc"><li>Bấm nút Chia sẻ <svg class="ic" viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg> của Safari.</li><li>Chọn “Thêm vào MH chính”, rồi bấm “Thêm”.</li><li>Từ nay mở bằng biểu tượng ông trăng.</li></ol>
       <p class="ph" id="caiTinh"></p>
       <div class="cuoi"><button id="caiDong">Đã hiểu</button></div></section>
     <section class="tiep" id="tiep" hidden></section>
@@ -312,6 +313,16 @@ textarea{min-height:210px;resize:vertical;line-height:1.6}
 <dialog id="dHoi"><form method="dialog"><h2 id="hoiChu"></h2><p id="hoiThem"></p><div class="cuoi"><button class="phang" value="">Không</button><button class="chinh" value="co" id="hoiCo"></button></div></form></dialog>
 <div id="toi">Chạm vào màn hình để sáng lại</div>
 
+<script>
+// Mạng chập chờn làm rớt tệp nào thì tự tải lại trang, quá ba lần mới nhờ người bấm
+addEventListener("error", e => {
+  if (e.target.tagName !== "SCRIPT" || window.dangTaiLai) return; window.dangTaiLai = true;
+  let n = 3; try { n = +sessionStorage.getItem("tkd.taiLai") || 0; sessionStorage.setItem("tkd.taiLai", n < 3 ? n + 1 : 0); } catch {}
+  if (n < 3) return setTimeout(() => location.reload(), 1200);
+  const o = document.createElement("div"), b = document.createElement("button"); o.className = "matmang"; b.className = "chinh";
+  o.textContent = "Mạng yếu quá, chưa tải đủ truyện."; b.textContent = "Tải lại"; b.onclick = () => location.reload(); o.append(b); document.body.append(o);
+}, true);
+</script>
 <script src="kho-truyen.js"></script>
 <script src="truyen-ngan.js"></script>
 <script src="truyen-vua.js"></script>
@@ -334,5 +345,6 @@ textarea{min-height:210px;resize:vertical;line-height:1.6}
 <script src="tranh-dong.js"></script>
 <script src="ung-dung.js"></script>
 <script src="cai-dat-may.js"></script>
+<script>if (!window.dangTaiLai) try { sessionStorage.removeItem("tkd.taiLai"); } catch {}</script>
 </body>
 </html>
