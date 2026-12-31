@@ -20,8 +20,20 @@
   tinh.textContent = "Đang tải truyện về máy…";
   // Mất mạng thì đăng ký lại có thể báo lỗi, nhưng truyện đã nằm sẵn trên máy
   navigator.serviceWorker.register("sw.js").catch(e => { if (!navigator.serviceWorker.controller) throw e; }).then(() => navigator.serviceWorker.ready)
-    .then(() => { tinh.textContent = "Đã tải xong, mất mạng vẫn mở được."; })
+    .then(taiTranh)
     .catch(() => { tinh.textContent = "Chưa tải được truyện về máy. Hãy mở lại khi có mạng."; });
+  // Tranh bìa tải sau cùng, ba bức một lúc; mạng yếu thì lần mở sau tải tiếp phần còn thiếu
+  async function taiTranh() {
+    const kho = await caches.open("tranh-tkd"), con = window.KHO_TRUYEN.map(t => t.id).filter(id => id.startsWith("ct-")), n = con.length; let xong = 0, thieu = 0;
+    const lay = async () => {
+      for (let id; (id = con.shift());) {
+        const u = `tranh/${id}.jpg`; try { if (!await kho.match(u)) await kho.add(u); } catch { thieu++; }
+        xong++; if (!thieu) tinh.textContent = `Truyện đã nằm trên máy. Đang tải tranh: ${xong} trên ${n}`;
+      }
+    };
+    await Promise.all([lay(), lay(), lay()]);
+    tinh.textContent = thieu ? "Truyện đã nằm trên máy, mất mạng vẫn mở được. Còn thiếu vài bức tranh, lần sau có mạng sẽ tải tiếp." : "Đã tải xong, mất mạng vẫn mở được.";
+  }
   // Có bản mới thì tự thay, nhưng đợi lúc không mở truyện hay đang gõ dở
   const sw = navigator.serviceWorker, dangCo = !!sw.controller;
   sw.addEventListener("controllerchange", () => {

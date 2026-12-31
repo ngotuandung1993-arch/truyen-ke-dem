@@ -38,6 +38,20 @@ Ngay dưới tranh ở trang truyện (và trong **Cài đặt**) có hai lựa 
 
 Ứng dụng tự dựng tranh từ chữ trong truyện, nên truyện nhà mình tự thêm cũng có tranh động. Đôi khi máy hiểu chưa đúng ý một câu.
 
+Mỗi truyện cổ tích có một bức tranh bìa màu nước, hiện lúc mở truyện và khi chọn **Chỉ nghe**. Tranh do Gemini (trí tuệ nhân tạo của Google) vẽ, nằm trong thư mục `tranh`.
+
+## Chọn truyện
+
+- Trang chủ có một truyện lớn cho tối nay và ba truyện khác, mỗi ngày một đổi. Gần Tết thì có thêm nhóm truyện Tết.
+- Bên dưới chọn được theo **bài học** (Hiếu thảo, Thật thà, Dũng cảm...), theo **tuổi** và theo **chủ đề**.
+- Ở trang truyện, **A−** và **A+** đổi cỡ chữ, nút ông trăng đổi nền sáng, tối. Lời nhân vật nằm trong khung riêng có tên người nói.
+
+## Sau truyện, đố vui và tô màu
+
+- Cuối mỗi truyện cổ tích có một điều nhỏ mang theo, một câu để bố mẹ trò chuyện cùng con, ba câu đố và các truyện cùng bài học.
+- **Đố vui:** mỗi lượt mười câu, mỗi câu đúng được một ngôi sao. Bé chưa biết đọc thì bấm **Đọc câu đố**.
+- **Tô màu:** 67 bức tranh. Chọn màu rồi chạm vào chỗ muốn tô. Tranh tô dở được giữ lại trên máy.
+
 ## Tên của con
 
 Vào **Cài đặt**, gõ tên các con, cách nhau bằng dấu phẩy. Ứng dụng dùng tên khi chào các con. Ở truyện nhà mình tự thêm và 22 truyện sáng tác, nhân vật chính mang tên con. Nhà có nhiều bé thì chọn bé nào làm nhân vật chính ngay ở trang truyện.
@@ -46,9 +60,15 @@ Khi tự thêm truyện (Thư viện, nút **Thêm truyện**), bấm **Chèn t�
 
 ## Giọng đọc
 
+- **Giọng kể thu sẵn:** giọng Quỳnh Anh, nữ, miền Bắc. Truyện nào chưa thu thì đọc bằng giọng của máy như bên dưới. Muốn đổi hẳn sang giọng của máy thì vào **Cài đặt**.
+- Truyện đã nghe một lần thì tiếng nằm sẵn trên máy. Muốn nghe mọi truyện khi mất mạng: vào **Cài đặt**, bấm **Tải giọng kể về máy**, khoảng 70 MB khi đủ bộ.
 - **Windows:** hai giọng Hoài My (nữ) và Nam Minh (nam) của Edge. Cả hai cần Internet. Nội dung truyện và tên các con được gửi tới dịch vụ giọng đọc của Microsoft để tạo tiếng.
 - **iPhone, iPad:** dùng giọng tiếng Việt có trên máy. Nếu chưa có, hoặc muốn giọng hay hơn, vào Cài đặt của máy, phần Trợ năng, mục nội dung được đọc, rồi tải giọng Tiếng Việt.
-- Trên iPhone, iPad đừng khóa màn hình khi đang nghe, vì máy sẽ ngắt giọng đọc. Mở lại thì ứng dụng đọc tiếp.
+- Đang nghe bằng giọng của máy trên iPhone, iPad thì đừng khóa màn hình, vì máy sẽ ngắt giọng đọc. Mở lại thì ứng dụng đọc tiếp.
+
+## Thu thêm giọng kể
+
+Giọng kể do phần mềm mã nguồn mở [VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) (giấy phép Apache-2.0) đọc, thu trên máy tính bằng `cong-cu/thu-giong.py`. Cách chạy ghi ở đầu tệp đó.
 
 ## Dữ liệu
 

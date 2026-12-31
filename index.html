@@ -15,7 +15,7 @@
 <title>Truyện kể đêm</title>
 <meta name="claude:search" content="Ứng dụng kể chuyện trước giờ ngủ cho trẻ nhỏ bằng tiếng Việt: 67 truyện cổ tích Việt Nam có tranh động theo lời kể, giọng đọc tự động, hẹn giờ tắt, nhạc nền, yêu thích và truyện tự thêm. Màu xanh đêm, tím nhạt, vàng ấm. Bedtime story reader, audiobook for kids in Vietnamese.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Nunito:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Nunito:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{
   color-scheme:dark;
@@ -24,7 +24,7 @@
   --to:"Baloo 2","Segoe UI",system-ui,sans-serif; --thuong:Nunito,"Segoe UI",system-ui,sans-serif;
 }
 :root.dem{--nen:#0b0d1f; --nen2:#14172f; --nen3:#1d2142; --vien:#30355f; --chu:#dcc9a4; --chu2:#968da6; --tim:#8f83bd; --vang:#d9a552}
-:root.dem svg{filter:brightness(.62) saturate(.85)}:root.dem svg.sankhau{filter:none;opacity:.78}
+:root.dem svg{filter:brightness(.62) saturate(.85)}:root.dem svg.sankhau{filter:none;opacity:.78}:root.dem img.mau{filter:brightness(.72) saturate(.92)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
@@ -39,7 +39,8 @@ button:disabled{opacity:.45;cursor:default}
 h1,h2,h3{font-family:var(--to);font-weight:700;margin:0;line-height:1.15;text-wrap:balance}
 h1{font-size:clamp(32px,5vw,50px)} h2{font-size:26px} h3{font-size:18px;line-height:1.25}
 p{margin:0}
-svg{display:block;width:100%;height:100%}
+svg{display:block;width:100%;height:100%}img.mau{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.mau.phu{position:absolute;inset:0;transition:opacity 1.2s,visibility 1.2s}.vao .mau.phu{opacity:0;visibility:hidden}body.chinghe .mau.phu{opacity:1;visibility:visible}
 .ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:none!important;flex:none}
 select,input[type=text],input[type=search],textarea{width:100%;background:var(--nen);border:2px solid var(--vien);border-radius:14px;padding:10px 12px;min-height:48px;font-size:16px}
 input[type=range]{width:100%;accent-color:var(--vang);height:32px}
@@ -69,6 +70,12 @@ main{padding-bottom:70px}
 .tiep .bia{aspect-ratio:4/3;border-radius:14px;overflow:hidden}
 .tiep p{color:var(--chu2)}
 .vach{height:7px;border-radius:4px;background:var(--nen3);margin-top:9px;overflow:hidden}.vach i{display:block;height:100%;background:var(--vang)}
+.goiy{display:grid;grid-template-columns:1.9fr 1fr;gap:18px}
+.lon{background:var(--nen2);border-radius:26px;overflow:hidden;display:grid;grid-template-columns:1.15fr 1fr}.lon .bia{padding:0;border-radius:0;min-height:270px;height:100%}
+.lon>div{padding:22px;display:grid;gap:10px;align-content:center;justify-items:start}.lon h3{font-size:30px}.lon small{color:var(--chu2);font-size:15px}
+.ba{display:grid;gap:12px}.ba button{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:center;text-align:left;padding:0;background:var(--nen2);border-radius:20px;overflow:hidden;font:700 18px/1.25 var(--to)}.ba span{height:100%;min-height:84px}.ba b{padding:8px 10px 8px 0}.ba small{display:block;font:400 15px var(--thuong);color:var(--chu2);margin-top:3px}
+.bai{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.bai.ba3{grid-template-columns:repeat(3,1fr)}
+.bai button{background:var(--nen2);border-radius:20px;padding:14px 16px;text-align:left;font:700 19px/1.25 var(--to)}.bai small{display:block;font:400 15px/1.35 var(--thuong);color:var(--chu2);margin-top:3px}.ba3 button{text-align:center}
 .chude{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
 .chude button{padding:0 0 12px;background:var(--nen2);border-radius:20px;overflow:hidden;font-family:var(--to)}
 .chude button span{display:block;aspect-ratio:4/3;margin-bottom:10px}
@@ -83,7 +90,7 @@ main{padding-bottom:70px}
 .tim{position:absolute;top:0;right:0;margin-top:calc(75% + 5px);width:44px;padding:0;display:grid;place-items:center;background:none;color:var(--tim);border-radius:50%}
 .tim[aria-pressed=true]{color:var(--vang)} .tim[aria-pressed=true] .ic{fill:currentColor}
 .loc{display:grid;gap:12px;margin:22px 0 26px}
-.loc .hang{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+.loc .hang{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px}
 .nhan{display:flex;gap:8px;flex-wrap:wrap}
 .nhan button{background:var(--nen2);color:var(--chu2);border-radius:24px}
 .nhan button[aria-pressed=true]{background:var(--tim);color:#1b1640}
@@ -149,10 +156,39 @@ body.chinghe .doc .bialon{position:relative;max-height:26vh;border-radius:26px}
 .bot{fill:#fff;opacity:.28;animation:botlen 8s linear infinite}@keyframes botlen{to{transform:translate(10px,-265px)}}
 .lap{fill:#ffe9a8;animation:mo 2.200s ease-in-out infinite alternate}
 .nghi,.nghi *{animation-play-state:paused!important}
-.doc .ph{color:var(--chu2);margin:8px 0 20px}
+#oDo>.ph,#oMau>.ph{color:var(--chu2);margin:6px 0 20px}.doc .ph{color:var(--chu2);margin:8px 0 20px}
 .vai{display:flex;align-items:center;gap:12px;margin-bottom:20px}.vai select{width:auto}
-#chu{font-size:22px;line-height:1.75}
-#chu p{margin-bottom:1em}
+#chu{font-size:var(--co,22px);line-height:1.75}
+#chu .doan{margin-bottom:1em}#chu p{margin-bottom:.35em}
+#oGiong{display:flex;align-items:center;gap:12px;margin:12px 0;color:var(--chu2);white-space:nowrap}#oGiong[hidden]{display:none}#oGiong select{flex:1;max-width:380px;min-width:0}
+#gioiThieu{font-size:19px;margin-top:8px}
+.congcu{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.congcu .haichon{margin:0}.congcu>div:last-child{display:flex;gap:8px}
+.congcu>div:last-child button{width:52px;padding:0;display:grid;place-items:center;background:var(--nen2);font-size:19px;display:flex;justify-content:center;align-items:center}
+.thoai{display:flex;gap:10px;align-items:flex-start;margin:10px 0 14px}
+.thoai>i{flex:none;width:52px;height:52px;border-radius:50%;overflow:hidden;background:var(--nen3)}
+.thoai>div{background:var(--nen2);border-radius:6px 22px 22px 22px;padding:10px 18px}
+.thoai small{display:block;color:var(--vang);font:700 15px/1.4 var(--thuong)}#chu .thoai p{margin:0}
+
+/* Sau truyện, đố vui, tô màu */
+#sau{margin-top:34px;display:grid;gap:18px}#sau>section{background:var(--nen2);border-radius:24px;padding:20px 22px;display:grid;gap:8px}#sau>section>p{font-size:19px}
+#sau>.moito{grid-template-columns:150px 1fr;gap:18px;align-items:center}.moito .bia{border-radius:16px;overflow:hidden;aspect-ratio:4/3}.moito h2{margin-bottom:10px;font-size:22px}
+.do{display:grid;gap:14px;max-width:720px}.do h3{font-size:24px;line-height:1.35;outline:0}
+.dohang{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.dohang small{color:var(--chu2);font-size:16px}.docdo{display:flex;gap:8px;align-items:center;padding-right:0}
+.dotranh{aspect-ratio:4/3;border-radius:22px;overflow:hidden;max-width:380px}
+.dap{display:grid;gap:10px}.dap button{display:flex;gap:14px;align-items:center;text-align:left;font-size:19px;min-height:60px;background:var(--nen3)}
+.dap b{flex:none;width:36px;height:36px;border-radius:50%;background:var(--nen);display:grid;place-items:center;color:var(--vang)}
+.dap button:disabled{opacity:.55}.dap .dung:disabled{opacity:1;background:#2f7d5b;color:#fff}.dap .sai:disabled{opacity:1;box-shadow:inset 0 0 0 3px var(--do)}
+.ketqua{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;min-height:50px;font-size:19px;font-weight:600}
+.giua{justify-items:center;text-align:center;padding:14px 0;margin:auto}.daysao{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;color:var(--vien)}.daysao .co{color:var(--vang)}.daysao .co .ic{fill:currentColor}.daysao .ic{width:34px;height:34px}
+#doO{margin-top:12px}#oDo .chude small{display:block;font:400 15px var(--thuong);color:var(--chu2);padding:0 10px}
+.net svg,.khungto svg{background:#fff}:root.dem .khungto svg{filter:none}
+.khungto{border-radius:22px;overflow:hidden;aspect-ratio:4/3;max-width:min(860px,calc(72vh*1.333));margin:14px auto;touch-action:manipulation}
+.bangmau{display:grid;grid-template-columns:repeat(14,minmax(0,56px));gap:10px;justify-content:center;margin-bottom:16px}
+.bangmau button{padding:0;min-height:0;aspect-ratio:1;border-radius:50%;border:3px solid var(--nen)}.bangmau button[aria-pressed=true]{outline:4px solid var(--vang)}
+@media(min-width:1000px){.do:has(.dotranh){grid-template-columns:400px 1fr;column-gap:34px;max-width:none}.do:has(.dotranh)>*{grid-column:2}.do:has(.dotranh)>.dohang{grid-column:1/-1}.do>.dotranh{grid-column:1!important;grid-row:2/6;max-width:none}
+  #oMau:has(.khungto){display:grid;grid-template-columns:1fr 196px;column-gap:28px;align-items:center}#oMau:has(.khungto)>*{grid-column:1/-1}#oMau>.khungto{grid-column:1!important;width:100%;max-width:calc((100vh - 290px)*1.333)}#oMau>.bangmau{grid-column:2!important;grid-template-columns:repeat(2,64px)}}
+@media(max-width:700px){.dotranh{max-width:none;max-height:26vh;width:100%}}
+#oMau .dohang{justify-content:center}#oMau .dohang:first-child{justify-content:space-between}
 #chu span{border-radius:8px;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:3px 4px;margin:0 -4px;transition:color .3s}
 #chu.dang span{color:var(--chu2)} #chu.dang span.nay{background:var(--nen3);color:var(--vang)}
 .may{position:fixed;inset:auto 0 0;z-index:5;background:var(--nen2);border-radius:26px 26px 0 0;padding:8px 24px max(14px,env(safe-area-inset-bottom));box-shadow:0 -10px 40px #0006}
@@ -189,23 +225,31 @@ textarea{min-height:210px;resize:vertical;line-height:1.6}
 #caiMay ol{margin:0;padding-left:22px;display:grid;gap:6px}#caiMay .cuoi{display:flex;gap:10px;flex-wrap:wrap}
 #caiMay .ic{display:inline-block;vertical-align:-5px;color:var(--vang)}
 @media(min-width:701px) and (max-width:1000px){.tranh .loi{justify-content:flex-start;padding-top:44px}.tranh .loi>*{max-width:330px}.tranh h1{font-size:34px}}
+@media(max-width:1060px){nav b{display:none}nav{justify-content:center}nav button{padding:10px 11px;font-size:16px}.goiy{grid-template-columns:1fr}.ba{grid-template-columns:repeat(3,1fr)}.ba button{grid-template-columns:1fr}.ba span{aspect-ratio:4/3;min-height:0;height:auto}.ba b{padding:0 12px 12px}}
 @media(max-width:860px){
+  .bai{grid-template-columns:1fr 1fr}.loc .hang{grid-template-columns:1fr 1fr 1fr}.loc .hang :first-child{grid-column:1/-1}
   .cai{grid-template-columns:1fr}
 }
 @media(max-width:700px){
   nav{position:fixed;top:auto;bottom:0;left:0;right:0;padding:6px 8px max(8px,env(safe-area-inset-bottom));background:var(--nen2);gap:2px}
   nav b{display:none}
-  nav button{flex:1;flex-direction:column;gap:2px;font-size:13px;padding:7px 2px;border-radius:14px}
+  nav button{flex:1;flex-direction:column;gap:2px;font-size:12px;line-height:1.25;padding:7px 0;border-radius:14px;white-space:nowrap}
   main{padding-bottom:120px}.khung,.doc{padding-left:16px;padding-right:16px}
   body.dangdoc nav{display:none}
   .tranh{height:600px}.tranh svg:not(.ic){height:350px}
   .tranh .loi{justify-content:flex-start;padding-top:26px;gap:10px}.tranh .loi p{font-size:17px}
   .luoi{grid-template-columns:1fr 1fr;gap:20px 14px}
   .tiep{grid-template-columns:96px 1fr;gap:14px}.tiep button{grid-column:1/-1}
-  .loc .hang{grid-template-columns:1fr 1fr}.loc .hang :first-child{grid-column:1/-1}
+  .loc .hang{gap:8px}.loc .hang select{padding:8px 4px}
+  .lon{grid-template-columns:1fr}.lon .bia{min-height:0;aspect-ratio:4/3}.lon>div{padding:16px 18px 20px}.lon h3{font-size:26px}.ba{grid-template-columns:1fr}.ba button{grid-template-columns:112px 1fr}.ba b{padding:8px 10px 8px 0}
+  .cuon{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:44%;overflow-x:auto;margin:0 -16px;padding:0 16px 6px}
+  .bai{gap:10px}.bai button{padding:12px 13px;font-size:17px}.bai.ba3 button{padding:12px 4px}
+  .bangmau{grid-template-columns:repeat(7,1fr);gap:9px}.khungto{margin-left:-16px;margin-right:-16px;border-radius:0}
+  .congcu .haichon button{padding:6px 10px;font-size:15px;white-space:nowrap}.congcu>div:last-child{gap:6px}.congcu>div:last-child button{width:46px}
+  .thoai{gap:8px}.thoai>i{width:42px;height:42px}.thoai>div{padding:9px 14px}#sau>.moito{grid-template-columns:110px 1fr}
   .nhan{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:4px 16px}.nhan button{flex:none}
   .doc{padding-top:10px;padding-bottom:300px}.doc .bialon{width:auto;min-width:calc(100% + 32px);margin-left:-16px;margin-right:-16px;border-radius:0 0 22px 22px;max-height:34vh}body.chinghe .doc .bialon{min-width:100%;margin-left:0;margin-right:0}
-  #chu{font-size:20px}.may{padding-left:14px;padding-right:14px}.chon{gap:8px}.chon select{padding:8px 6px;font-size:16px}.nut{gap:11px}.nut button{width:52px;height:52px}
+  .may{padding-left:14px;padding-right:14px}.chon{gap:8px}.chon select{padding:8px 6px;font-size:16px}.nut{gap:11px}.nut button{width:52px;height:52px}
 }
 @media(prefers-reduced-motion:reduce){*,.sankhau *{transition:none!important;animation:none!important}}
 </style>
@@ -215,6 +259,8 @@ textarea{min-height:210px;resize:vertical;line-height:1.6}
   <b>Truyện kể đêm</b>
   <button data-trang="trang-chu"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Trang chủ</button>
   <button data-trang="thu-vien"><svg class="ic" viewBox="0 0 24 24"><path d="M12 6c-2-2-5-2.500-9-2v14c4-.5 7 0 9 2 2-2 5-2.500 9-2V4c-4-.5-7 0-9 2zm0 0v14"/></svg>Thư viện</button>
+  <button data-trang="do-vui"><svg class="ic" viewBox="0 0 24 24"><path d="M9 9a3 3 0 1 1 4.500 2.600c-1 .6-1.500 1.200-1.500 2.400M12 17.500v.1"/><circle cx="12" cy="12" r="9.500"/></svg>Đố vui</button>
+  <button data-trang="to-mau"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20c3 0 5-1 5-3.500A2.500 2.500 0 0 0 4 16.500C4 18 3.500 19 2.500 19.500M9 14L19 4l1.500 1.500L11 16"/></svg>Tô màu</button>
   <button data-trang="yeu-thich"><svg class="ic" viewBox="0 0 24 24"><path d="M12 20S3.500 15 3.500 9A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8.500 2c0 6-8.500 11-8.500 11z"/></svg>Yêu thích</button>
   <button data-trang="cai-dat"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></svg>Cài đặt</button>
 </nav>
@@ -231,7 +277,10 @@ textarea{min-height:210px;resize:vertical;line-height:1.6}
       <p class="ph" id="caiTinh"></p>
       <div class="cuoi"><button id="caiDong">Đã hiểu</button></div></section>
     <section class="tiep" id="tiep" hidden></section>
-    <section class="muc"><header><h2>Gợi ý cho hôm nay</h2><button class="phang" data-trang="thu-vien">Xem tất cả</button></header><div class="luoi" id="goiY"></div></section>
+    <section class="muc"><header><h2>Tối nay đọc gì?</h2><button class="phang" data-trang="thu-vien">Xem tất cả</button></header><div class="goiy" id="goiY"></div></section>
+    <section class="muc" id="tet" hidden><header><h2 id="tetChu"></h2></header><div class="luoi cuon" id="dsTet"></div></section>
+    <section class="muc"><header><h2>Chọn theo bài học</h2></header><div class="bai" id="baiHoc"></div></section>
+    <section class="muc"><header><h2>Chọn theo tuổi</h2></header><div class="bai ba3"><button data-tuoi="3">3 đến 4 tuổi</button><button data-tuoi="5">5 đến 6 tuổi</button><button data-tuoi="7">7 đến 9 tuổi</button></div></section>
     <section class="muc"><header><h2>Chọn theo chủ đề</h2></header><div class="chude" id="chuDe"></div></section>
   </div>
 </main>
@@ -242,12 +291,16 @@ textarea{min-height:210px;resize:vertical;line-height:1.6}
     <div class="hang">
       <input type="search" id="timKiem" placeholder="Tìm tên truyện" aria-label="Tìm tên truyện">
       <select id="locTuoi" aria-label="Lọc theo độ tuổi"><option value="0">Mọi độ tuổi</option><option value="3">3 đến 4 tuổi</option><option value="5">5 đến 6 tuổi</option><option value="7">7 đến 9 tuổi</option></select>
+      <select id="locBai" aria-label="Lọc theo bài học"><option value="">Mọi bài học</option></select>
       <select id="locDai" aria-label="Lọc theo thời lượng"><option value="">Mọi độ dài</option><option value="ngan">Ngắn, 3 đến 5 phút</option><option value="vua">Vừa, 5 đến 10 phút</option><option value="dai">Dài, trên 10 phút</option></select>
     </div>
     <div class="nhan" id="locChuDe"></div>
   </div>
   <div class="luoi" id="dsTruyen"></div></section>
 </div></main>
+
+<main id="do-vui" hidden><div class="khung"><section class="muc"><h1>Đố vui</h1><div id="oDo"></div></section></div></main>
+<main id="to-mau" hidden><div class="khung"><section class="muc"><h1>Tô màu</h1><div id="oMau"></div></section></div></main>
 
 <main id="yeu-thich" hidden><div class="khung">
   <section class="muc"><header><h1>Yêu thích</h1><button id="ngheHet" class="chinh">Nghe lần lượt</button></header><div class="luoi" id="dsThich"></div></section>
@@ -266,6 +319,7 @@ textarea{min-height:210px;resize:vertical;line-height:1.6}
     <p class="mang" id="ttGiong"></p>
     <label>Tốc độ: <span id="cTocChu"></span><input type="range" id="cToc" min=".6" max="1.2" step=".05"></label>
     <label>Âm lượng giọng đọc<input type="range" id="cAm" min=".1" max="1" step=".05"></label>
+    <button id="taiGiong" hidden>Tải giọng kể về máy để nghe khi mất mạng</button>
     <button id="cThu">Nghe thử giọng này</button>
   </section>
   <section><h2>Trước khi ngủ</h2>
@@ -281,11 +335,15 @@ textarea{min-height:210px;resize:vertical;line-height:1.6}
 
 <main id="doc" class="doc" hidden>
   <div class="dau"><button class="phang" id="ve"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Quay lại</button><button class="phang" id="sua">Sửa</button><button class="phang" id="xoa">Xóa</button><button id="thich" class="phang"></button></div>
+  <div>
   <div class="bialon" id="bia"></div>
-  <div class="haichon" role="group" aria-label="Khi kể chuyện"><button data-xem="1">Xem tranh</button><button data-xem="0">Chỉ nghe</button></div>
-  <h1 id="ten"></h1><p class="ph" id="moTa"></p>
+  <div class="congcu"><div class="haichon" role="group" aria-label="Khi kể chuyện"><button data-xem="1">Xem tranh</button><button data-xem="0">Chỉ nghe</button></div><div><button id="coNho" aria-label="Chữ nhỏ hơn">A<sup>−</sup></button><button id="coTo" aria-label="Chữ to hơn">A<sup>+</sup></button><button id="sangToi" aria-label="Đổi nền sáng, tối"><svg class="ic" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/></svg></button></div></div>
+  <label id="oGiong" hidden>Giọng kể <select id="giongTruyen"></select></label>
+  <h1 id="ten"></h1><p id="gioiThieu"></p><p class="ph" id="moTa"></p>
   <label class="vai" id="vai">Nhân vật chính là <select id="chonBe"></select></label>
   <div id="chu"></div>
+  </div>
+  <div id="sau" hidden></div>
 </main>
 <div class="may" id="may" hidden>
   <div><input type="range" id="cho" min="0" value="0" aria-label="Vị trí trong truyện"></div>
@@ -343,6 +401,9 @@ addEventListener("error", e => {
 <script src="hinh-them.js"></script>
 <script src="hinh-co-tich.js"></script>
 <script src="tranh-dong.js"></script>
+<script src="hoc-cung.js"></script>
+<script src="choi.js"></script>
+<script src="giong/muc-luc.js"></script>
 <script src="ung-dung.js"></script>
 <script src="cai-dat-may.js"></script>
 <script>if (!window.dangTaiLai) try { sessionStorage.removeItem("tkd.taiLai"); } catch {}</script>
